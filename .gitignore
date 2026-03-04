@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+.env
+*.pyc
+__pycache__/
+api/uploads/
+api/outputs/
+api/data/
+

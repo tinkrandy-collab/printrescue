@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: print-rescue-api
+    env: docker
+    rootDir: api
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_STORAGE_DIR
+        value: /var/data
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    disk:
+      name: print-rescue-data
+      mountPath: /var/data
+      sizeGB: 1
+
+  - type: static_site
+    name: print-rescue-web
+    rootDir: web
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    envVars:
+      - key: VITE_API_BASE
+        value: https://print-rescue-api.onrender.com
